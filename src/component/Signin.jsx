@@ -1,8 +1,9 @@
 import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { auth, db } from '../Config/firebaseConfig'
 import React, { useState } from 'react'
 import Login from './Login';
+import Home from './Home';
 import { collection, addDoc, Timestamp } from "firebase/firestore";
 
 const Signin = () => {
@@ -34,6 +35,9 @@ const Signin = () => {
     });
 
     console.log("User data saved successfully.");
+    const Navigate = useNavigate()
+
+    Navigate('./Home')
   } catch (error) {
     setmassage(error.message);
     console.log(error.message);
